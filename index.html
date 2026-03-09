@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cortador de Filmes PRO</title>
+  <style>
+    :root{
+      --bg:#08111f;
+      --panel:#0f1b31;
+      --panel-2:#13223d;
+      --line:#24385e;
+      --text:#f4f8ff;
+      --muted:#9eb1d4;
+      --primary:#32d47a;
+      --primary-2:#18a65a;
+      --danger:#ff5d73;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(50,212,122,.15), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(65,116,255,.14), transparent 25%),
+        var(--bg);
+      min-height:100vh;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 60px}
+    .hero{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .card{
+      background:linear-gradient(180deg,var(--panel),var(--panel-2));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-main{padding:28px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(50,212,122,.1);border:1px solid rgba(50,212,122,.25);
+      color:#bdf5d5;font-size:13px;font-weight:700;letter-spacing:.3px;
+    }
+    h1{font-size:40px;line-height:1.05;margin:16px 0 10px}
+    .sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:720px}
+    .hero-side{padding:24px;display:flex;flex-direction:column;justify-content:center}
+    .stat{padding:16px 18px;background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+    .stat b{font-size:18px;display:block;margin-bottom:6px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+    .panel{padding:24px}
+    .title{font-size:21px;font-weight:800;margin:0 0 8px}
+    .muted{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+    .group{margin-bottom:16px}
+    label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+    input,select{
+      width:100%;padding:14px 14px;border-radius:16px;border:1px solid var(--line);
+      background:#091425;color:var(--text);outline:none;font-size:15px;
+    }
+    input[type="file"]{padding:12px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    button,a.btn{
+      border:none;border-radius:16px;padding:14px 18px;font-weight:800;font-size:15px;
+      cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+      transition:.2s ease;min-height:50px;
+    }
+    .primary{background:linear-gradient(180deg,var(--primary),var(--primary-2));color:#03130b}
+    .ghost{background:#0a1628;color:var(--text);border:1px solid var(--line)}
+    button:hover,a.btn:hover{transform:translateY(-1px)}
+    .status{
+      margin-top:18px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+      background:#0a1628;color:var(--muted);min-height:54px
+    }
+    .bar{height:12px;background:#09111f;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin-top:14px}
+    .bar > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),#78f3b0);transition:width .25s ease}
+    .steps{display:grid;gap:12px}
+    .step{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.02)}
+    .step b{display:block;margin-bottom:6px}
+    .ok{color:#bdf5d5}.err{color:#ffb5bf}
+    code{background:#091425;padding:2px 6px;border-radius:8px;color:#d5e4ff}
+    @media (max-width: 880px){
+      .hero,.grid,.row{grid-template-columns:1fr}
+      h1{font-size:31px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="card hero-main">
+        <span class="pill">🎬 Edição automática de filmes em partes</span>
+        <h1>Cortador de Filmes PRO</h1>
+        <div class="sub">
+          Envie o vídeo, informe o nome do filme e a marca d'água do canal. O sistema corta automaticamente em partes de 1 minuto, escreve <b>Parte 1 - Nome do Filme</b>, <b>Parte 2 - Nome do Filme</b> e gera um pacote final para download.
+        </div>
+      </div>
+      <div class="card hero-side">
+        <div class="stat"><b>✔ Corte automático</b><span class="muted">Divide o vídeo em partes de 60 segundos.</span></div>
+        <div class="stat"><b>✔ Título automático</b><span class="muted">Aplica o texto de cada parte diretamente no vídeo.</span></div>
+        <div class="stat"><b>✔ Marca d'água</b><span class="muted">Adiciona o nome do seu canal em todas as partes.</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card panel">
+        <h2 class="title">Gerar cortes</h2>
+        <div class="muted">Este painel precisa de um servidor com Python + FFmpeg. Netlify puro não processa vídeo.</div>
+
+        <form id="videoForm">
+          <div class="group">
+            <label for="video">Vídeo do filme</label>
+            <input id="video" name="video" type="file" accept="video/*" required />
+          </div>
+
+          <div class="group">
+            <label for="filmName">Nome do filme</label>
+            <input id="filmName" name="filmName" type="text" placeholder="Ex.: Vingança Mortal" required />
+          </div>
+
+          <div class="group">
+            <label for="watermark">Marca d'água do canal</label>
+            <input id="watermark" name="watermark" type="text" placeholder="Ex.: @CanalDoAlex" required />
+          </div>
+
+          <div class="row">
+            <div class="group">
+              <label for="duration">Duração por corte</label>
+              <select id="duration" name="duration">
+                <option value="60" selected>1 minuto</option>
+                <option value="30">30 segundos</option>
+                <option value="90">1 minuto e 30 segundos</option>
+              </select>
+            </div>
+            <div class="group">
+              <label for="watermarkPos">Posição da marca d'água</label>
+              <select id="watermarkPos" name="watermarkPos">
+                <option value="topright" selected>Canto superior direito</option>
+                <option value="topleft">Canto superior esquerdo</option>
+                <option value="bottomright">Canto inferior direito</option>
+                <option value="bottomleft">Canto inferior esquerdo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btns">
+            <button class="primary" type="submit">Gerar vídeos</button>
+            <a class="btn ghost" href="/health" target="_blank">Testar servidor</a>
+          </div>
+        </form>
+
+        <div id="status" class="status">Aguardando envio do vídeo.</div>
+        <div class="bar"><span id="progress"></span></div>
+        <div class="btns" id="downloadArea" style="display:none; margin-top:16px"></div>
+      </div>
+
+      <div class="card panel">
+        <h2 class="title">Como usar</h2>
+        <div class="steps">
+          <div class="step"><b>1. Suba o servidor</b><span class="muted">Rode o arquivo <code>server.py</code> em uma hospedagem com FFmpeg instalado.</span></div>
+          <div class="step"><b>2. Abra este HTML</b><span class="muted">Pode usar o mesmo servidor Flask para servir este painel.</span></div>
+          <div class="step"><b>3. Envie o vídeo</b><span class="muted">O backend processa no servidor e devolve todas as partes prontas.</span></div>
+          <div class="step"><b>4. Baixe o ZIP</b><span class="muted">Você recebe um pacote com os cortes renderizados.</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('videoForm');
+    const statusBox = document.getElementById('status');
+    const progressBar = document.getElementById('progress');
+    const downloadArea = document.getElementById('downloadArea');
+
+    function setStatus(text, type=''){
+      statusBox.textContent = text;
+      statusBox.className = 'status ' + type;
+    }
+
+    function pulseProgress(){
+      let p = 8;
+      progressBar.style.width = p + '%';
+      const timer = setInterval(() => {
+        if (p < 92) {
+          p += Math.random() * 7;
+          progressBar.style.width = Math.min(p, 92) + '%';
+        }
+      }, 800);
+      return () => clearInterval(timer);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      downloadArea.style.display = 'none';
+      downloadArea.innerHTML = '';
+
+      const formData = new FormData(form);
+      const file = document.getElementById('video').files[0];
+      if (!file) {
+        setStatus('Selecione um vídeo antes de continuar.', 'err');
+        return;
+      }
+
+      setStatus('Enviando vídeo e processando no servidor. Isso pode levar alguns minutos, dependendo do tamanho do arquivo.');
+      progressBar.style.width = '5%';
+      const stopPulse = pulseProgress();
+
+      try {
+        const resp = await fetch('/api/process', {
+          method: 'POST',
+          body: formData
+        });
+
+        stopPulse();
+        progressBar.style.width = '100%';
+
+        const data = await resp.json();
+        if (!resp.ok || !data.success) {
+          throw new Error(data.error || 'Falha ao processar o vídeo.');
+        }
+
+        setStatus(`Concluído com sucesso. Foram geradas ${data.parts_count} parte(s).`, 'ok');
+        downloadArea.style.display = 'flex';
+        const zipBtn = document.createElement('a');
+        zipBtn.className = 'btn primary';
+        zipBtn.href = data.zip_url;
+        zipBtn.textContent = 'Baixar ZIP final';
+        downloadArea.appendChild(zipBtn);
+
+        if (Array.isArray(data.files)) {
+          data.files.slice(0, 3).forEach(item => {
+            const link = document.createElement('a');
+            link.className = 'btn ghost';
+            link.href = item.url;
+            link.textContent = item.name;
+            downloadArea.appendChild(link);
+          });
+        }
+      } catch (err) {
+        stopPulse();
+        progressBar.style.width = '0%';
+        setStatus('Erro: ' + err.message, 'err');
+      }
+    });
+  </script>
+</body>
+</html>
